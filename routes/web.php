@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PembayaranController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,4 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->group(function () {
         Route::resource('kamar', KamarController::class)->except(['show']);
     });
+    Route::resource('pembayaran', PembayaranController::class)->except(['show']);
+    Route::post('/pembayaran/{pembayaran}/upload', [PembayaranController::class, 'uploadBukti'])->name('pembayaran.upload');
+    Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
 });
