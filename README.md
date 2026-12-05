@@ -6,9 +6,9 @@
 ## Fitur Utama
 - **Autentikasi & Pembatasan Hak Akses (`RoleMiddleware`):** Login dan registrasi mandiri untuk penghuni dengan pemisahan hak akses antara **Admin** (pengelola kost) dan **User** (penghuni kost).
 - **Dashboard Ringkasan:** Menampilkan statistik jumlah kamar, kamar tersedia, penghuni aktif, tagihan belum lunas, serta notifikasi pembayaran yang menunggu verifikasi pada halaman Admin; serta informasi kamar dan pengingat tagihan pada halaman Penghuni.
-- **Manajemen Data Kamar (CRUD):** Tambah, ubah, dan hapus data kamar beserta validasi agar kamar yang berstatus `terisi` tidak dapat dihapus.
-- **Manajemen Data Penghuni (CRUD):** Penempatan akun penghuni ke kamar tersedia yang otomatis mengubah status kamar menjadi `terisi`, serta mengembalikannya menjadi `tersedia` ketika penghuni keluar.
-- **Manajemen Tagihan & Pembayaran (CRUD):** Pembuatan tagihan bulanan oleh Admin (`belum_lunas`), unggah bukti transfer oleh Penghuni (`menunggu_verifikasi`), dan verifikasi pelunasan oleh Admin (`lunas`).
+- **Pengelolaan Data Kamar (CRUD):** Tambah, ubah, dan hapus data kamar beserta validasi agar kamar yang berstatus `terisi` tidak dapat dihapus.
+- **Pengelolaan Data Penghuni (CRUD):** Penempatan akun penghuni ke kamar tersedia yang otomatis mengubah status kamar menjadi `terisi`, serta mengembalikannya menjadi `tersedia` ketika penghuni keluar.
+- **Pengelolaan Tagihan & Pembayaran (CRUD):** Pembuatan tagihan bulanan oleh Admin (`belum_lunas`), unggah bukti transfer oleh Penghuni (`menunggu_verifikasi`), dan verifikasi pelunasan oleh Admin (`lunas`).
 
 ## Teknologi yang Digunakan
 - **Backend:** PHP 8.5, Laravel 13
