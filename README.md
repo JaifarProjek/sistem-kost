@@ -1,4 +1,4 @@
-# SI-KOST — Sistem Informasi Manajemen Kost
+# SI-KOST — Sistem Informasi Kost
 
 ## Deskripsi Aplikasi
 **SI-KOST** adalah aplikasi web berbasis Laravel yang dirancang untuk mempermudah pengelolaan operasional kost secara terpusat. Aplikasi ini menggantikan pencatatan manual dengan sistem terintegrasi untuk memantau ketersediaan kamar, pencatatan penghuni aktif, penerbitan tagihan bulanan, unggah bukti pembayaran oleh penghuni, serta verifikasi pelunasan oleh pemilik/admin kost.
