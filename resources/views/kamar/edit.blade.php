@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Edit Kamar - SIM-KOST')
+@section('title', 'Edit Kamar - SI-KOST')
 
 @section('content')
 <div class="row justify-content-center">

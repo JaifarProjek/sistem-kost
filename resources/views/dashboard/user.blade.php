@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard Penghuni - SIM-KOST')
+@section('title', 'Dashboard Penghuni - SI-KOST')
 
 @section('content')
 <h4 class="fw-bold mb-3">Dashboard Penghuni Kost</h4>

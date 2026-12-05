@@ -1,7 +1,7 @@
-# SIM-KOST — Sistem Informasi Manajemen Kost
+# SI-KOST — Sistem Informasi Manajemen Kost
 
 ## Deskripsi Aplikasi
-**SIM-KOST** adalah aplikasi web berbasis Laravel yang dirancang untuk mempermudah pengelolaan operasional rumah kost secara terpusat. Aplikasi ini menggantikan pencatatan manual dengan sistem terintegrasi untuk memantau ketersediaan kamar, pencatatan penghuni aktif, penerbitan tagihan bulanan, unggah bukti pembayaran oleh penghuni, serta verifikasi pelunasan oleh pemilik/admin kost.
+**SI-KOST** adalah aplikasi web berbasis Laravel yang dirancang untuk mempermudah pengelolaan operasional kost secara terpusat. Aplikasi ini menggantikan pencatatan manual dengan sistem terintegrasi untuk memantau ketersediaan kamar, pencatatan penghuni aktif, penerbitan tagihan bulanan, unggah bukti pembayaran oleh penghuni, serta verifikasi pelunasan oleh pemilik/admin kost.
 
 ## Fitur Utama
 - **Autentikasi & Pembatasan Hak Akses (`RoleMiddleware`):** Login dan registrasi mandiri untuk penghuni dengan pemisahan hak akses antara **Admin** (pengelola kost) dan **User** (penghuni kost).
