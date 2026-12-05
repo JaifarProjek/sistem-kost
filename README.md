@@ -1,58 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIM-KOST — Sistem Informasi Manajemen Kost
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Deskripsi Aplikasi
+**SIM-KOST** adalah aplikasi web berbasis Laravel yang dirancang untuk mempermudah pengelolaan operasional rumah kost secara terpusat. Aplikasi ini menggantikan pencatatan manual dengan sistem terintegrasi untuk memantau ketersediaan kamar, pencatatan penghuni aktif, penerbitan tagihan bulanan, unggah bukti pembayaran oleh penghuni, serta verifikasi pelunasan oleh pemilik/admin kost.
 
-## About Laravel
+## Fitur Utama
+- **Autentikasi & Pembatasan Hak Akses (`RoleMiddleware`):** Login dan registrasi mandiri untuk penghuni dengan pemisahan hak akses antara **Admin** (pengelola kost) dan **User** (penghuni kost).
+- **Dashboard Ringkasan:** Menampilkan statistik jumlah kamar, kamar tersedia, penghuni aktif, tagihan belum lunas, serta notifikasi pembayaran yang menunggu verifikasi pada halaman Admin; serta informasi kamar dan pengingat tagihan pada halaman Penghuni.
+- **Manajemen Data Kamar (CRUD):** Tambah, ubah, dan hapus data kamar beserta validasi agar kamar yang berstatus `terisi` tidak dapat dihapus.
+- **Manajemen Data Penghuni (CRUD):** Penempatan akun penghuni ke kamar tersedia yang otomatis mengubah status kamar menjadi `terisi`, serta mengembalikannya menjadi `tersedia` ketika penghuni keluar.
+- **Manajemen Tagihan & Pembayaran (CRUD):** Pembuatan tagihan bulanan oleh Admin (`belum_lunas`), unggah bukti transfer oleh Penghuni (`menunggu_verifikasi`), dan verifikasi pelunasan oleh Admin (`lunas`).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi yang Digunakan
+- **Backend:** PHP 8.5, Laravel 13
+- **Database:** MySQL (`db_sistem_kost`)
+- **Frontend:** Blade Template, Bootstrap 5.3 (CDN), Bootstrap Icons
+- **Environment Lokal:** Laragon
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Cara Menjalankan Aplikasi
+1. **Clone repository dan masuk ke direktori proyek:**
+   ```bash
+   git clone [https://github.com/JaifarProjek/sistem-kost.git](https://github.com/JaifarProjek/sistem-kost.git)
+   cd sistem-kost
+   ```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Install dependensi Composer:**
+   ```bash
+   composer install
+   ```
 
-## Learning Laravel
+3. **Konfigurasi file `.env`:**
+   Salin file `.env.example` menjadi `.env`, buat database kosong di MySQL dengan nama `db_sistem_kost`, lalu sesuaikan pengaturan berikut:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_sistem_kost
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+4. **Generate application key dan jalankan migrasi beserta seeder:**
+   ```bash
+   php artisan key:generate
+   php artisan migrate:fresh --seed
+   ```
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. **Buka aplikasi di browser:**
+   Akses melalui Virtual Host Laragon di `http://sistem-kost.test` atau jalankan `php artisan serve` lalu buka `http://127.0.0.1:8000`.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Akun Demo (Hasil Seeder)
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@kost.test` | `password123` |
+| **Penghuni** | `budi@kost.test` | `password123` |
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Anggota Kelompok
+1. **Jaifar** — Inisialisasi proyek, migrasi & seeder `users` dan `kamar`, sistem autentikasi (`AuthController`), proteksi hak akses (`RoleMiddleware`), *Master Layout* Bootstrap 5, Dashboard Admin & Penghuni, serta modul CRUD Kamar (`KamarController`).
+2. **Diky** — Migrasi & model Eloquent `penghuni` dan `pembayaran`, modul CRUD Penghuni (`PenghuniController`), serta modul Tagihan, Unggah Bukti Bayar, dan Verifikasi Pembayaran (`PembayaranController`).
